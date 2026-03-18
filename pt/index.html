@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Conversar com os Seus Dados — IDASH 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:      #0f2942;
+  --teal:      #0d7377;
+  --teal2:     #14a085;
+  --green:     #16a34a;
+  --green-l:   #dcfce7;
+  --amber:     #d97706;
+  --amber-l:   #fef3c7;
+  --red:       #dc2626;
+  --red-l:     #fee2e2;
+  --blue:      #2563eb;
+  --blue-l:    #dbeafe;
+  --purple:    #7c3aed;
+  --purple-l:  #ede9fe;
+  --slate:     #334155;
+  --muted:     #64748b;
+  --off:       #f8fafc;
+  --border:    #e2e8f0;
+  --white:     #ffffff;
+  --code-bg:   #0d1b2a;
+  --code-text: #7dd3fc;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius:    12px;
+  --radius-sm: 6px;
+  --shadow:    0 2px 12px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 24px rgba(0,0,0,.12);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--off); color: var(--slate); line-height: 1.6; font-size: 15px; }
+
+/* ── SIDEBAR ─────────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed; left: 0; top: 0;
+  width: 245px; height: 100vh;
+  background: var(--navy);
+  overflow-y: auto; z-index: 100;
+  display: flex; flex-direction: column; padding: 0 0 24px;
+}
+.sidebar-logo { padding: 20px 18px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.sidebar-logo .badge {
+  display: inline-block; background: var(--teal); color: var(--white);
+  font-size: 9px; font-family: var(--font-mono); letter-spacing: .08em;
+  padding: 2px 8px; border-radius: 20px; margin-bottom: 6px; text-transform: uppercase;
+}
+.sidebar-logo h1 { font-family: var(--font-head); font-size: 14px; color: var(--white); line-height: 1.3; }
+.sidebar-logo h1 span { color: var(--teal2); }
+.nav-section { padding: 16px 14px 4px; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.3); font-family: var(--font-mono); }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px; color: rgba(255,255,255,.55);
+  text-decoration: none; font-size: 12.5px; font-weight: 500;
+  transition: all .2s; border-left: 3px solid transparent; cursor: pointer;
+}
+.nav-item:hover { color: var(--white); background: rgba(255,255,255,.06); }
+.nav-item.active { color: var(--white); border-left-color: var(--teal2); background: rgba(13,115,119,.18); }
+.nav-item .nav-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-family: var(--font-mono); flex-shrink: 0; transition: background .2s;
+}
+.nav-item.active .nav-num { background: var(--teal2); color: var(--white); }
+.progress-bar { margin: 16px 18px 0; background: rgba(255,255,255,.08); border-radius: 4px; height: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--teal2); border-radius: 4px; transition: width .4s ease; width: 0%; }
+
+/* ── MAIN ─────────────────────────────────────────────────────────────── */
+.main { margin-left: 245px; min-height: 100vh; }
+
+/* HERO */
+.hero { background: var(--navy); padding: 56px 56px 48px; position: relative; overflow: hidden; }
+.hero::before {
+  content: ''; position: absolute; right: -80px; top: -80px;
+  width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,115,119,.3) 0%, transparent 70%); pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; right: 140px; bottom: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(20,160,133,.15) 0%, transparent 70%); pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(13,115,119,.3); border: 1px solid rgba(13,115,119,.5);
+  color: var(--teal2); font-size: 11px; font-family: var(--font-mono);
+  padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; letter-spacing: .05em;
+}
+.hero h2 { font-family: var(--font-head); font-size: clamp(26px, 3.5vw, 42px); color: var(--white); line-height: 1.15; margin-bottom: 14px; }
+.hero h2 em { color: var(--teal2); font-style: normal; }
+.hero-sub { color: rgba(255,255,255,.5); font-size: 14px; max-width: 540px; margin-bottom: 16px; }
+.hero-intro {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius); padding: 18px 22px; max-width: 680px; margin-bottom: 28px;
+}
+.hero-intro p { color: rgba(255,255,255,.65); font-size: 13.5px; line-height: 1.65; }
+.hero-intro p + p { margin-top: 8px; }
+.hero-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+.stat-pill {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px; padding: 10px 16px; display: flex; flex-direction: column; align-items: center;
+}
+.stat-pill strong { font-family: var(--font-head); font-size: 20px; color: var(--teal2); line-height: 1; }
+.stat-pill span { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 2px; }
+.prereq-banner {
+  background: linear-gradient(135deg, #1a3d2e, #122d1e);
+  border-left: 4px solid var(--green); padding: 16px 20px;
+  margin: 0 56px 0; border-radius: 0 var(--radius) var(--radius) 0;
+}
+.prereq-banner strong { color: var(--green); font-size: 13px; }
+.prereq-banner p { color: rgba(255,255,255,.6); font-size: 12.5px; margin-top: 4px; }
+
+/* CONTENT */
+.content { padding: 40px 56px 80px; }
+.step-section { margin-bottom: 60px; scroll-margin-top: 24px; }
+
+/* Section overview block */
+.section-overview {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px 26px; margin-bottom: 24px;
+  box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.section-overview::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+}
+.section-overview.blue::before   { background: var(--blue); }
+.section-overview.teal::before   { background: var(--teal); }
+.section-overview.purple::before { background: var(--purple); }
+.section-overview.amber::before  { background: var(--amber); }
+.section-overview.red::before    { background: var(--red); }
+.section-overview.navy::before   { background: var(--navy); }
+.section-overview.green::before  { background: var(--green); }
+.section-overview h4 {
+  font-family: var(--font-head); font-size: 14px; font-weight: 700;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.section-overview.blue h4   { color: var(--blue); }
+.section-overview.teal h4   { color: var(--teal); }
+.section-overview.purple h4 { color: var(--purple); }
+.section-overview.amber h4  { color: var(--amber); }
+.section-overview.red h4    { color: var(--red); }
+.section-overview.navy h4   { color: var(--navy); }
+.section-overview.green h4  { color: var(--green); }
+.section-overview p { font-size: 13.5px; color: var(--slate); line-height: 1.65; margin-bottom: 8px; }
+.section-overview p:last-child { margin-bottom: 0; }
+.section-overview .ov-goals { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.section-overview .ov-goal {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 600; padding: 4px 10px;
+  border-radius: 20px; background: var(--off); border: 1px solid var(--border); color: var(--slate);
+}
+
+/* Step header */
+.step-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.step-badge {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  font-family: var(--font-head); font-size: 18px; font-weight: 800;
+  color: var(--white); flex-shrink: 0;
+}
+.step-header-text h3 { font-family: var(--font-head); font-size: 20px; color: var(--navy); line-height: 1.2; }
+.step-header-text p  { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.step-tag {
+  display: inline-block; font-size: 10px; font-family: var(--font-mono);
+  padding: 2px 8px; border-radius: 20px; margin-left: 8px;
+  text-transform: uppercase; letter-spacing: .06em; vertical-align: middle;
+}
+
+/* Explain box */
+.explain {
+  background: var(--blue-l); border: 1px solid #bfdbfe;
+  border-radius: var(--radius); padding: 16px 20px; margin-bottom: 20px; display: flex; gap: 12px;
+}
+.explain .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.explain-text strong { color: var(--blue); font-size: 13px; display: block; margin-bottom: 3px; }
+.explain-text p { font-size: 13px; color: var(--slate); line-height: 1.5; }
+.explain.green { background: var(--green-l); border-color: #bbf7d0; }
+.explain.green .explain-text strong { color: var(--green); }
+.explain.amber { background: var(--amber-l); border-color: #fde68a; }
+.explain.amber .explain-text strong { color: var(--amber); }
+.explain.red { background: var(--red-l); border-color: #fca5a5; }
+.explain.red .explain-text strong { color: var(--red); }
+
+/* Instructions */
+.instructions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.instruction {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 12px 16px; box-shadow: var(--shadow);
+}
+.instruction .inst-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-family: var(--font-mono); font-weight: 600;
+  flex-shrink: 0; color: var(--white); margin-top: 1px;
+}
+.instruction p { font-size: 13.5px; color: var(--slate); }
+.instruction p strong { color: var(--navy); }
+.instruction p code {
+  background: rgba(13,115,119,.1); color: var(--teal);
+  font-family: var(--font-mono); font-size: 12px; padding: 1px 5px; border-radius: 3px;
+}
+
+/* Code block */
+.code-block-wrapper { margin-bottom: 20px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); }
+.code-header { background: #1a2d3d; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+.code-header-left { display: flex; align-items: center; gap: 10px; }
+.code-dots { display: flex; gap: 5px; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.code-dots span:nth-child(1) { background: #ff5f57; }
+.code-dots span:nth-child(2) { background: #febc2e; }
+.code-dots span:nth-child(3) { background: #28c840; }
+.code-label { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,.4); letter-spacing: .04em; }
+.copy-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(13,115,119,.25); border: 1px solid rgba(13,115,119,.4);
+  color: var(--teal2); font-family: var(--font-mono); font-size: 11px;
+  padding: 5px 12px; border-radius: 5px; cursor: pointer; transition: all .2s; letter-spacing: .04em;
+}
+.copy-btn:hover { background: rgba(13,115,119,.4); }
+.copy-btn.copied { background: rgba(22,163,74,.25); border-color: rgba(22,163,74,.4); color: #4ade80; }
+.copy-btn svg { width: 12px; height: 12px; }
+pre.code-body {
+  background: var(--code-bg); padding: 20px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--code-text); margin: 0;
+}
+pre.code-body .cm { color: #4a7fa5; font-style: italic; }
+pre.code-body .kw { color: #c792ea; }
+pre.code-body .fn { color: #82aaff; }
+pre.code-body .st { color: #c3e88d; }
+pre.code-body .nu { color: #f78c6c; }
+pre.code-body .op { color: #89ddff; }
+
+/* Result preview */
+.result-preview { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 20px; }
+.result-preview-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.result-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 4px; }
+.result-row.ok   { background: var(--green-l); color: var(--green); }
+.result-row.warn { background: var(--amber-l); color: var(--amber); }
+.result-row.info { background: var(--blue-l);  color: var(--blue); }
+
+/* Tip card */
+.tip-card { background: linear-gradient(135deg, #0f2942, #1a3d5c); border-radius: var(--radius); padding: 20px 24px; display: flex; gap: 14px; margin-bottom: 20px; }
+.tip-card .tip-icon { font-size: 22px; flex-shrink: 0; }
+.tip-card .tip-title { color: var(--teal2); font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.tip-card .tip-text  { color: rgba(255,255,255,.6); font-size: 13px; line-height: 1.5; }
+
+/* Alert */
+.alert { border-radius: var(--radius); padding: 14px 18px; display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+.alert .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert p { font-size: 13px; line-height: 1.5; }
+.alert.danger  { background: var(--red-l);   border: 1px solid #fca5a5; color: #7f1d1d; }
+.alert.success { background: var(--green-l); border: 1px solid #bbf7d0; color: #14532d; }
+.alert.warning { background: var(--amber-l); border: 1px solid #fde68a; color: #78350f; }
+
+/* Compare table */
+.compare-table { width: 100%; border-collapse: collapse; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 20px; font-size: 13px; }
+.compare-table thead tr { background: var(--navy); }
+.compare-table thead th { padding: 12px 16px; text-align: left; color: var(--white); font-family: var(--font-head); font-size: 12px; letter-spacing: .04em; }
+.compare-table tbody tr:nth-child(even) { background: rgba(13,115,119,.04); }
+.compare-table tbody tr:hover { background: rgba(13,115,119,.08); }
+.compare-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.compare-table td:first-child { font-weight: 600; color: var(--navy); }
+.badge-yes { background: var(--green-l); color: var(--green); padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.badge-no  { background: var(--red-l);   color: var(--red);   padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.badge-mid { background: var(--amber-l); color: var(--amber); padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+/* Flow */
+.flow {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.flow-item { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 80px; }
+.flow-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.flow-label { font-size: 11px; font-weight: 700; color: var(--navy); text-align: center; }
+.flow-sub   { font-size: 10px; color: var(--muted); text-align: center; }
+.flow-arrow { font-size: 18px; color: var(--muted); flex-shrink: 0; }
+
+/* Checklist */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 14px; cursor: pointer; transition: all .2s; user-select: none;
+}
+.check-item:hover { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(13,115,119,.1); }
+.check-item.checked { background: var(--green-l); border-color: #bbf7d0; }
+.check-box { width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 5px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all .2s; font-size: 12px; }
+.check-item.checked .check-box { background: var(--green); border-color: var(--green); color: var(--white); }
+.check-item span { font-size: 13px; color: var(--slate); }
+.check-item.checked span { color: var(--green); text-decoration: line-through; opacity: .7; }
+
+/* Divider */
+.section-divider { height: 1px; background: linear-gradient(to right, var(--border), transparent); margin: 52px 0; }
+
+/* Footer */
+.footer { background: var(--navy); padding: 24px 56px; display: flex; align-items: center; justify-content: space-between; color: rgba(255,255,255,.4); font-size: 12px; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.step-section { animation: fadeUp .4s ease both; }
+.step-section:nth-child(1) { animation-delay:.05s; }
+.step-section:nth-child(2) { animation-delay:.10s; }
+.step-section:nth-child(3) { animation-delay:.15s; }
+.step-section:nth-child(4) { animation-delay:.20s; }
+.step-section:nth-child(5) { animation-delay:.25s; }
+.step-section:nth-child(6) { animation-delay:.30s; }
+.step-section:nth-child(7) { animation-delay:.35s; }
+.step-section:nth-child(8) { animation-delay:.40s; }
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .hero, .content { padding: 28px 20px; }
+  .prereq-banner { margin: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ──────────────────────────────────────────────────────────── -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="badge">IDASH 2026</div>
+    <h1>Como <span>Conversar</span><br>com os Seus Dados</h1>
+  </div>
+  <div class="nav-section">Etapas da Aula</div>
+  <a class="nav-item active" href="#step1" onclick="setActive(this)"><span class="nav-num">1</span> Preparar o Ambiente</a>
+  <a class="nav-item" href="#step2" onclick="setActive(this)"><span class="nav-num">2</span> Carregar os Dados</a>
+  <a class="nav-item" href="#step3" onclick="setActive(this)"><span class="nav-num">3</span> Explorar os Dados</a>
+  <a class="nav-item" href="#step4" onclick="setActive(this)"><span class="nav-num">4</span> Entender o RAG</a>
+  <a class="nav-item" href="#step5" onclick="setActive(this)"><span class="nav-num">5</span> Conectar a IA</a>
+  <a class="nav-item" href="#step6" onclick="setActive(this)"><span class="nav-num">6</span> Motor do Chat</a>
+  <a class="nav-item" href="#step7" onclick="setActive(this)"><span class="nav-num">7</span> Interface Gradio</a>
+  <a class="nav-item" href="#step8" onclick="setActive(this)"><span class="nav-num">8</span> Exportar Resultados</a>
+  <div class="nav-section" style="margin-top:12px">Seu Progresso</div>
+  <div style="padding:0 18px;">
+    <div class="progress-bar"><div class="progress-bar-fill" id="progressBar"></div></div>
+    <p style="color:rgba(255,255,255,.3);font-size:11px;font-family:var(--font-mono);margin-top:6px;" id="progressText">0 / 8 etapas</p>
+  </div>
+</nav>
+
+<!-- ── MAIN ─────────────────────────────────────────────────────────────── -->
+<div class="main">
+
+  <div class="hero">
+    <div class="hero-tag">🏥 CNES · Leitos Hospitalares · Brasil Jun/2025</div>
+    <h2>Como <em>Conversar</em> com<br>os Seus Dados</h2>
+    <p class="hero-sub">Guia passo a passo para construir um chatbot que responde perguntas sobre dados reais do SUS — sem precisar ser programador para usar o resultado.</p>
+
+    <div class="hero-intro">
+      <p>Neste workshop vamos construir, do zero, um assistente de inteligência artificial capaz de responder perguntas em linguagem natural sobre os dados do CNES (Cadastro Nacional de Estabelecimentos de Saúde) do Brasil. O arquivo que utilizaremos contém informações sobre leitos hospitalares registrados em junho de 2025.</p>
+      <p>Não é necessário ter experiência em programação para <strong>usar</strong> o resultado final. Porém, vamos seguir todos os passos de construção para entender como funciona por dentro — desde o carregamento do CSV até a interface visual do chatbot. Ao final, você saberá exatamente o que cada peça faz e como adaptá-la para os seus próprios dados.</p>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-pill"><strong>8</strong><span>etapas</span></div>
+      <div class="stat-pill"><strong>~90</strong><span>minutos</span></div>
+      <div class="stat-pill"><strong>GPT-4o-mini</strong><span>modelo usado</span></div>
+      <div class="stat-pill"><strong>Gratuito</strong><span>Google Colab</span></div>
+    </div>
+  </div>
+
+  <div class="prereq-banner">
+    <strong>✅ O que você precisa antes de começar</strong>
+    <p>Conta Google (para o Colab) · Conta OpenAI com crédito (mínimo US$ 1) · O arquivo CSV do CNES Leitos Jun/2025 · Aproximadamente 90 minutos</p>
+  </div>
+
+  <div class="content">
+
+    <!-- ── ETAPA 1 ──────────────────────────────────────────────────────── -->
+    <div class="step-section" id="step1">
+      <div class="step-header">
+        <div class="step-badge" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">1</div>
+        <div class="step-header-text">
+          <h3>Preparar o Ambiente <span class="step-tag" style="background:var(--blue-l);color:var(--blue);">⚙️ Configuração</span></h3>
+          <p>Instalar as bibliotecas necessárias e configurar o Python</p>
+        </div>
+      </div>
+
+      <div class="section-overview blue">
+        <h4>🗺️ O que vamos fazer nesta etapa?</h4>
+        <p>Antes de escrever uma linha de análise, o Python precisa que instalemos as ferramentas que usaremos ao longo do workshop. É como chegar a uma cozinha nova e verificar que todos os utensílios estão no lugar antes de começar a cozinhar.</p>
+        <p>Vamos instalar cinco ferramentas: <strong>pandas</strong> (para manipular tabelas de dados), <strong>numpy</strong> (para cálculos numéricos), <strong>matplotlib e seaborn</strong> (para criar gráficos), <strong>openai</strong> (para conectar à IA) e <strong>gradio</strong> (para construir a interface visual do chat). Em seguida, configuraremos como queremos que os números e gráficos apareçam durante toda a sessão — isso se faz uma única vez e afeta todas as células subsequentes.</p>
+        <div class="ov-goals">
+          <span class="ov-goal">📦 Instalar 5 bibliotecas</span>
+          <span class="ov-goal">⚙️ Configurar o ambiente</span>
+          <span class="ov-goal">✅ Verificar instalação</span>
+        </div>
+      </div>
+
+      <div class="explain">
+        <div class="icon">💡</div>
+        <div class="explain-text">
+          <strong>O que são "bibliotecas"?</strong>
+          <p>Pense nelas como aplicativos extras que o Python precisa baixar e instalar antes de trabalhar com dados, gráficos e inteligência artificial. Esse processo leva entre 1 e 2 minutos e só é feito uma vez por sessão do Colab.</p>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <div class="instruction">
+          <div class="inst-num" style="background:var(--blue);">1</div>
+          <p>Abra o <strong>Google Colab</strong> em <code>colab.research.google.com</code> e clique em <strong>Novo notebook</strong></p>
+        </div>
+        <div class="instruction">
+          <div class="inst-num" style="background:var(--blue);">2</div>
+          <p>Clique na primeira célula vazia, copie o código abaixo e cole lá dentro</p>
+        </div>
+        <div class="instruction">
+          <div class="inst-num" style="background:var(--blue);">3</div>
+          <p>Pressione <code>Shift + Enter</code> para executar — aguarde aparecer <strong>✅ Pronto!</strong></p>
+        </div>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 1 — Instalar bibliotecas</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="cm">%%capture
+# ============================================================
+# INSTALAR PACOTES — executar apenas 1x por sessão do Colab
+# ============================================================</span>
+<span class="op">!</span>pip install openai gradio pandas numpy matplotlib seaborn
+
+<span class="fn">print</span>(<span class="st">"✅ Pronto! Todas as bibliotecas instaladas com sucesso."</span>)</pre>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🔇</div>
+        <div>
+          <div class="tip-title">O <code>%%capture</code> na primeira linha é normal</div>
+          <div class="tip-text">Ele esconde a saída da instalação, que seria muito extensa. Se não aparecer nenhum erro em vermelho depois de executar, deu certo. A mensagem <strong>✅ Pronto!</strong> confirmará a instalação bem-sucedida.</div>
+        </div>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 2 — Importar e configurar o ambiente</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="cm"># ============================================================
+# IMPORTAR BIBLIOTECAS E CONFIGURAR O AMBIENTE
+# ============================================================</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> warnings
+
+warnings.<span class="fn">filterwarnings</span>(<span class="st">'ignore'</span>)
+pd.<span class="fn">set_option</span>(<span class="st">'display.max_columns'</span>, <span class="nu">50</span>)
+pd.<span class="fn">set_option</span>(<span class="st">'display.float_format'</span>, <span class="st">'{:.2f}'</span>.<span class="fn">format</span>)
+sns.<span class="fn">set_theme</span>(style=<span class="st">'whitegrid'</span>, palette=<span class="st">'husl'</span>)
+plt.rcParams[<span class="st">'figure.figsize'</span>] <span class="op">=</span> (<span class="nu">12</span>, <span class="nu">5</span>)
+plt.rcParams[<span class="st">'figure.dpi'</span>] <span class="op">=</span> <span class="nu">100</span>
+
+<span class="fn">print</span>(<span class="st">f"✅ Bibliotecas carregadas!"</span>)
+<span class="fn">print</span>(<span class="st">f"   pandas {pd.__version__} | numpy {np.__version__}"</span>)</pre>
+      </div>
+
+      <div class="result-preview">
+        <div class="result-preview-header"><span>📟</span> Saída esperada</div>
+        <div class="result-row ok">✅ Bibliotecas carregadas!</div>
+        <div class="result-row info">pandas 2.x.x | numpy 1.x.x</div>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Célula 1 executou sem erro vermelho</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Célula 2 mostrou "✅ Bibliotecas carregadas!"</span></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ── ETAPA 2 ──────────────────────────────────────────────────────── -->
+    <div class="step-section" id="step2">
+      <div class="step-header">
+        <div class="step-badge" style="background:linear-gradient(135deg,#0d7377,#0f766e);">2</div>
+        <div class="step-header-text">
+          <h3>Carregar os Dados <span class="step-tag" style="background:#f0fdfa;color:var(--teal);">📂 Upload CSV</span></h3>
+          <p>Fazer upload do arquivo CNES e preparar a base para análise</p>
+        </div>
+      </div>
+
+      <div class="section-overview teal">
+        <h4>🗺️ O que vamos fazer nesta etapa?</h4>
+        <p>Nesta etapa vamos carregar o arquivo CSV do CNES dentro do ambiente Colab e transformá-lo em uma tabela com a qual o Python possa trabalhar. O processo tem duas partes: primeiro <strong>ler o arquivo</strong> respeitando o formato brasileiro (que é diferente do padrão internacional), depois <strong>enriquecer os dados</strong> criando colunas novas — como a sigla do estado e a região do país.</p>
+        <p>Os arquivos do DATASUS usam convenções brasileiras: ponto e vírgula como separador de colunas, vírgula como decimal e codificação latin-1 para acentos (ç, ã, é). Se ignorarmos isso, o Python lê toda a tabela como se fosse uma única coluna e os números ficam como texto. Essa célula configura tudo corretamente de forma automática.</p>
+        <div class="ov-goals">
+          <span class="ov-goal">📤 Upload do CSV</span>
+          <span class="ov-goal">🇧🇷 Padrão DATASUS</span>
+          <span class="ov-goal">🗺️ Derivar UF e Região</span>
+          <span class="ov-goal">🔢 Validar colunas numéricas</span>
+        </div>
+      </div>
+
+      <div class="explain green">
+        <div class="icon">🇧🇷</div>
+        <div class="explain-text">
+          <strong>Por que esse código parece diferente do padrão inglês?</strong>
+          <p>Os arquivos do DATASUS seguem o padrão brasileiro: ponto e vírgula como separador, vírgula como decimal e encoding latin-1 para acentos. Se usarmos a configuração padrão do Python, os dados aparecem todos em uma única coluna.</p>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <div class="instruction"><div class="inst-num" style="background:var(--teal);">1</div><p>Execute a célula abaixo — ela abrirá um botão <strong>"Escolher arquivo"</strong></p></div>
+        <div class="instruction"><div class="inst-num" style="background:var(--teal);">2</div><p>Clique em <strong>"Escolher arquivo"</strong> e selecione o CSV do CNES que você baixou</p></div>
+        <div class="instruction"><div class="inst-num" style="background:var(--teal);">3</div><p>Aguarde o upload terminar — você verá <strong>✅ Dados carregados!</strong> com o número de linhas</p></div>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 3 — Upload e leitura do CSV</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="kw">from</span> google.colab <span class="kw">import</span> files
+
+<span class="fn">print</span>(<span class="st">"📤 Selecione o arquivo CSV do CNES Leitos"</span>)
+uploaded <span class="op">=</span> files.<span class="fn">upload</span>()
+nome_arquivo <span class="op">=</span> <span class="fn">list</span>(uploaded.<span class="fn">keys</span>())[<span class="nu">0</span>]
+
+<span class="cm"># Ler o CSV no padrão brasileiro do DATASUS</span>
+df <span class="op">=</span> pd.<span class="fn">read_csv</span>(
+    nome_arquivo,
+    sep<span class="op">=</span><span class="st">';'</span>,          <span class="cm"># separador: ponto e vírgula</span>
+    encoding<span class="op">=</span><span class="st">'latin-1'</span>,  <span class="cm"># suporte a acentos brasileiros</span>
+    decimal<span class="op">=</span><span class="st">','</span>,         <span class="cm"># decimal: vírgula (padrão BR)</span>
+    thousands<span class="op">=</span><span class="st">'.'</span>,       <span class="cm"># milhar: ponto (1.234 = mil)</span>
+    dayfirst<span class="op">=</span><span class="nu">True</span>,       <span class="cm"># datas: DD/MM/AAAA</span>
+    on_bad_lines<span class="op">=</span><span class="st">'skip'</span>  <span class="cm"># pular linhas com problema</span>
+)
+
+<span class="cm"># Corrigir nomes de colunas (BOM e espaços extras)</span>
+df.columns <span class="op">=</span> [c.<span class="fn">replace</span>(<span class="st">'ï»¿'</span>, <span class="st">''</span>).<span class="fn">strip</span>() <span class="kw">for</span> c <span class="kw">in</span> df.columns]
+
+<span class="fn">print</span>(<span class="st">f"✅ Dados carregados!"</span>)
+<span class="fn">print</span>(<span class="st">f"📐 {df.shape[0]:,} linhas × {df.shape[1]} colunas"</span>)
+<span class="fn">print</span>(<span class="st">f"📊 Primeiras colunas: {list(df.columns[:8])}"</span>)
+df.<span class="fn">head</span>(<span class="nu">3</span>)</pre>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 4 — Enriquecer os dados (derivar UF e Região)</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="cm"># Extrair UF dos 2 primeiros dígitos do município</span>
+df[<span class="st">'uf_co'</span>] <span class="op">=</span> df[<span class="st">'codufmun'</span>].<span class="fn">astype</span>(<span class="fn">str</span>).<span class="fn">str</span>[:<span class="nu">2</span>]
+
+uf_map <span class="op">=</span> {
+    <span class="st">'11'</span>:<span class="st">'RO'</span>,<span class="st">'12'</span>:<span class="st">'AC'</span>,<span class="st">'13'</span>:<span class="st">'AM'</span>,<span class="st">'14'</span>:<span class="st">'RR'</span>,<span class="st">'15'</span>:<span class="st">'PA'</span>,<span class="st">'16'</span>:<span class="st">'AP'</span>,<span class="st">'17'</span>:<span class="st">'TO'</span>,
+    <span class="st">'21'</span>:<span class="st">'MA'</span>,<span class="st">'22'</span>:<span class="st">'PI'</span>,<span class="st">'23'</span>:<span class="st">'CE'</span>,<span class="st">'24'</span>:<span class="st">'RN'</span>,<span class="st">'25'</span>:<span class="st">'PB'</span>,<span class="st">'26'</span>:<span class="st">'PE'</span>,
+    <span class="st">'27'</span>:<span class="st">'AL'</span>,<span class="st">'28'</span>:<span class="st">'SE'</span>,<span class="st">'29'</span>:<span class="st">'BA'</span>,<span class="st">'31'</span>:<span class="st">'MG'</span>,<span class="st">'32'</span>:<span class="st">'ES'</span>,<span class="st">'33'</span>:<span class="st">'RJ'</span>,
+    <span class="st">'35'</span>:<span class="st">'SP'</span>,<span class="st">'41'</span>:<span class="st">'PR'</span>,<span class="st">'42'</span>:<span class="st">'SC'</span>,<span class="st">'43'</span>:<span class="st">'RS'</span>,<span class="st">'50'</span>:<span class="st">'MS'</span>,
+    <span class="st">'51'</span>:<span class="st">'MT'</span>,<span class="st">'52'</span>:<span class="st">'GO'</span>,<span class="st">'53'</span>:<span class="st">'DF'</span>
+}
+df[<span class="st">'uf_sg'</span>] <span class="op">=</span> df[<span class="st">'uf_co'</span>].<span class="fn">map</span>(uf_map)
+
+reg_map_dict <span class="op">=</span> {
+    <span class="st">'Norte'</span>:        [<span class="st">'AM'</span>,<span class="st">'PA'</span>,<span class="st">'AC'</span>,<span class="st">'RR'</span>,<span class="st">'RO'</span>,<span class="st">'AP'</span>,<span class="st">'TO'</span>],
+    <span class="st">'Nordeste'</span>:     [<span class="st">'MA'</span>,<span class="st">'PI'</span>,<span class="st">'CE'</span>,<span class="st">'RN'</span>,<span class="st">'PB'</span>,<span class="st">'PE'</span>,<span class="st">'AL'</span>,<span class="st">'SE'</span>,<span class="st">'BA'</span>],
+    <span class="st">'Centro-Oeste'</span>: [<span class="st">'MT'</span>,<span class="st">'MS'</span>,<span class="st">'GO'</span>,<span class="st">'DF'</span>],
+    <span class="st">'Sudeste'</span>:      [<span class="st">'SP'</span>,<span class="st">'RJ'</span>,<span class="st">'MG'</span>,<span class="st">'ES'</span>],
+    <span class="st">'Sul'</span>:          [<span class="st">'PR'</span>,<span class="st">'SC'</span>,<span class="st">'RS'</span>]
+}
+uf_to_reg <span class="op">=</span> {uf: r <span class="kw">for</span> r, ufs <span class="kw">in</span> reg_map_dict.<span class="fn">items</span>() <span class="kw">for</span> uf <span class="kw">in</span> ufs}
+df[<span class="st">'regiao'</span>] <span class="op">=</span> df[<span class="st">'uf_sg'</span>].<span class="fn">map</span>(uf_to_reg)
+
+<span class="kw">for</span> col <span class="kw">in</span> [<span class="st">'qt_exist'</span>, <span class="st">'qt_sus'</span>, <span class="st">'qt_nsus'</span>]:
+    <span class="kw">if</span> col <span class="kw">in</span> df.columns:
+        df[col] <span class="op">=</span> pd.<span class="fn">to_numeric</span>(df[col], errors<span class="op">=</span><span class="st">'coerce'</span>).<span class="fn">fillna</span>(<span class="nu">0</span>)
+
+<span class="fn">print</span>(<span class="st">f"✅ Base enriquecida!"</span>)
+<span class="fn">print</span>(<span class="st">f"🗺️  UFs encontradas: {sorted(df['uf_sg'].dropna().unique())}"</span>)
+<span class="fn">print</span>(<span class="st">f"🏥 Total de leitos: {df['qt_exist'].sum():,.0f}"</span>)
+<span class="fn">print</span>(<span class="st">f"💚 Leitos SUS:     {df['qt_sus'].sum():,.0f} ({df['qt_sus'].sum()/df['qt_exist'].sum()*100:.1f}%)"</span>)</pre>
+      </div>
+
+      <div class="result-preview">
+        <div class="result-preview-header"><span>📟</span> Saída esperada</div>
+        <div class="result-row ok">✅ Base enriquecida!</div>
+        <div class="result-row info">🗺️ UFs encontradas: ['AC', 'AL', 'AM', ...]</div>
+        <div class="result-row info">🏥 Total de leitos: 535,133</div>
+        <div class="result-row ok">💚 Leitos SUS: 355,418 (66.4%)</div>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Arquivo CSV foi carregado com sucesso</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Apareceu o número de linhas × colunas</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Total de leitos apareceu corretamente</span></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ── ETAPA 3 ──────────────────────────────────────────────────────── -->
+    <div class="step-section" id="step3">
+      <div class="step-header">
+        <div class="step-badge" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">3</div>
+        <div class="step-header-text">
+          <h3>Explorar os Dados (EDA) <span class="step-tag" style="background:var(--purple-l);color:var(--purple);">📊 Visualização</span></h3>
+          <p>Ver quem são os dados antes de fazer perguntas à IA</p>
+        </div>
+      </div>
+
+      <div class="section-overview purple">
+        <h4>🗺️ O que vamos fazer nesta etapa?</h4>
+        <p>Antes de conectar qualquer inteligência artificial, precisamos entender com quais dados estamos trabalhando. Esta etapa se chama EDA — Análise Exploratória de Dados — e é essencial para garantir que o chatbot responda corretamente.</p>
+        <p>Primeiro vamos gerar um <strong>resumo numérico</strong>: quantos registros existem, quantos leitos há, que percentual corresponde ao SUS, quantos são de UTI. Depois vamos criar <strong>três gráficos-chave</strong>: distribuição de leitos por UF, percentual SUS por região e as especialidades com mais leitos. Esses gráficos nos permitem identificar lacunas, inconsistências e a estrutura real do dataset antes de pedir à IA que o interprete.</p>
+        <div class="ov-goals">
+          <span class="ov-goal">📋 Resumo numérico</span>
+          <span class="ov-goal">📊 3 gráficos essenciais</span>
+          <span class="ov-goal">🔍 Detectar lacunas e inconsistências</span>
+        </div>
+      </div>
+
+      <div class="explain">
+        <div class="icon">🔍</div>
+        <div class="explain-text">
+          <strong>Por que explorar antes de usar a IA?</strong>
+          <p>A IA só responde bem quando recebe contexto correto. Se pularmos a exploração e houver dados faltando ou errados, o chatbot vai inventar respostas incorretas com total confiança. EDA = garantia de qualidade do contexto.</p>
+        </div>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 5 — Resumo geral dos dados</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body">lt_e <span class="op">=</span> <span class="fn">int</span>(df[<span class="st">'qt_exist'</span>].<span class="fn">sum</span>())
+lt_s <span class="op">=</span> <span class="fn">int</span>(df[<span class="st">'qt_sus'</span>].<span class="fn">sum</span>())
+lt_n <span class="op">=</span> lt_e <span class="op">-</span> lt_s
+df_uti <span class="op">=</span> df[df[<span class="st">'DS_CO_LEITO'</span>].<span class="fn">str</span>.<span class="fn">contains</span>(<span class="st">'UTI'</span>, na<span class="op">=</span><span class="nu">False</span>)]
+
+<span class="fn">print</span>(<span class="st">"=" * 55</span>)
+<span class="fn">print</span>(<span class="st">"RESUMO — CNES LEITOS HOSPITALARES BRASIL Jun/2025"</span>)
+<span class="fn">print</span>(<span class="st">"=" * 55</span>)
+<span class="fn">print</span>(<span class="st">f"  Registros na base    : {len(df):>10,}"</span>)
+<span class="fn">print</span>(<span class="st">f"  Leitos existentes    : {lt_e:>10,}"</span>)
+<span class="fn">print</span>(<span class="st">f"  Leitos SUS           : {lt_s:>10,}  ({lt_s/lt_e*100:.1f}%)"</span>)
+<span class="fn">print</span>(<span class="st">f"  Leitos não-SUS       : {lt_n:>10,}  ({lt_n/lt_e*100:.1f}%)"</span>)
+<span class="fn">print</span>(<span class="st">f"  UTI existentes       : {int(df_uti['qt_exist'].sum()):>10,}"</span>)
+<span class="fn">print</span>(<span class="st">f"  UTI SUS              : {int(df_uti['qt_sus'].sum()):>10,}"</span>)
+<span class="fn">print</span>(<span class="st">f"  UFs                  : {df['uf_sg'].nunique():>10}"</span>)
+<span class="fn">print</span>(<span class="st">f"  Tipos de leito       : {df['DS_TP_LEITO'].nunique():>10}"</span>)
+<span class="fn">print</span>(<span class="st">f"  Especialidades       : {df['DS_CO_LEITO'].nunique():>10}"</span>)</pre>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 6 — 3 gráficos essenciais</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body">fig, axes <span class="op">=</span> plt.<span class="fn">subplots</span>(<span class="nu">1</span>, <span class="nu">3</span>, figsize<span class="op">=</span>(<span class="nu">18</span>, <span class="nu">5</span>))
+fig.<span class="fn">suptitle</span>(<span class="st">'CNES Leitos Hospitalares — Brasil Jun/2025'</span>, fontsize<span class="op">=</span><span class="nu">14</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)
+
+uf_dist <span class="op">=</span> df.<span class="fn">groupby</span>(<span class="st">'uf_sg'</span>)[<span class="st">'qt_exist'</span>].<span class="fn">sum</span>().<span class="fn">sort_values</span>(ascending<span class="op">=</span><span class="nu">False</span>)
+cores <span class="op">=</span> [<span class="st">'#e74c3c'</span> <span class="kw">if</span> uf <span class="kw">in</span> uf_dist.<span class="fn">head</span>(<span class="nu">5</span>).index <span class="kw">else</span> <span class="st">'#3498db'</span> <span class="kw">for</span> uf <span class="kw">in</span> uf_dist.index]
+axes[<span class="nu">0</span>].<span class="fn">bar</span>(uf_dist.index, uf_dist.values, color<span class="op">=</span>cores, edgecolor<span class="op">=</span><span class="st">'white'</span>)
+axes[<span class="nu">0</span>].<span class="fn">set_title</span>(<span class="st">'Leitos por UF (🔴 Top 5)'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)
+axes[<span class="nu">0</span>].<span class="fn">tick_params</span>(axis<span class="op">=</span><span class="st">'x'</span>, rotation<span class="op">=</span><span class="nu">90</span>, labelsize<span class="op">=</span><span class="nu">7</span>)
+
+reg_data <span class="op">=</span> df.<span class="fn">groupby</span>(<span class="st">'regiao'</span>).<span class="fn">agg</span>(exist<span class="op">=</span>(<span class="st">'qt_exist'</span>,<span class="st">'sum'</span>), sus<span class="op">=</span>(<span class="st">'qt_sus'</span>,<span class="st">'sum'</span>))
+reg_data[<span class="st">'pct_sus'</span>] <span class="op">=</span> (reg_data[<span class="st">'sus'</span>] <span class="op">/</span> reg_data[<span class="st">'exist'</span>] <span class="op">*</span> <span class="nu">100</span>).<span class="fn">round</span>(<span class="nu">1</span>)
+reg_data <span class="op">=</span> reg_data.<span class="fn">reindex</span>([<span class="st">'Norte'</span>,<span class="st">'Nordeste'</span>,<span class="st">'Centro-Oeste'</span>,<span class="st">'Sudeste'</span>,<span class="st">'Sul'</span>])
+cores_r <span class="op">=</span> [<span class="st">'#2ecc71'</span> <span class="kw">if</span> v <span class="op">>=</span> <span class="nu">60</span> <span class="kw">else</span> <span class="st">'#f39c12'</span> <span class="kw">if</span> v <span class="op">>=</span> <span class="nu">50</span> <span class="kw">else</span> <span class="st">'#e74c3c'</span> <span class="kw">for</span> v <span class="kw">in</span> reg_data[<span class="st">'pct_sus'</span>]]
+axes[<span class="nu">1</span>].<span class="fn">bar</span>(reg_data.index, reg_data[<span class="st">'pct_sus'</span>], color<span class="op">=</span>cores_r, edgecolor<span class="op">=</span><span class="st">'white'</span>)
+axes[<span class="nu">1</span>].<span class="fn">axhline</span>(lt_s<span class="op">/</span>lt_e<span class="op">*</span><span class="nu">100</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="nu">1.5</span>)
+axes[<span class="nu">1</span>].<span class="fn">set_title</span>(<span class="st">'% Leitos SUS por Região'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)
+axes[<span class="nu">1</span>].<span class="fn">set_ylim</span>(<span class="nu">0</span>, <span class="nu">100</span>)
+axes[<span class="nu">1</span>].<span class="fn">tick_params</span>(axis<span class="op">=</span><span class="st">'x'</span>, rotation<span class="op">=</span><span class="nu">15</span>)
+
+top_esp <span class="op">=</span> df.<span class="fn">groupby</span>(<span class="st">'DS_CO_LEITO'</span>)[<span class="st">'qt_exist'</span>].<span class="fn">sum</span>().<span class="fn">sort_values</span>(ascending<span class="op">=</span><span class="nu">False</span>).<span class="fn">head</span>(<span class="nu">10</span>)
+axes[<span class="nu">2</span>].<span class="fn">barh</span>(top_esp.index[::<span class="op">-</span><span class="nu">1</span>], top_esp.values[::<span class="op">-</span><span class="nu">1</span>], color<span class="op">=</span><span class="st">'#9b59b6'</span>, edgecolor<span class="op">=</span><span class="st">'white'</span>)
+axes[<span class="nu">2</span>].<span class="fn">set_title</span>(<span class="st">'Top 10 Especialidades'</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)
+axes[<span class="nu">2</span>].<span class="fn">tick_params</span>(axis<span class="op">=</span><span class="st">'y'</span>, labelsize<span class="op">=</span><span class="nu">8</span>)
+
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ── ETAPA 4 ──────────────────────────────────────────────────────── -->
+    <div class="step-section" id="step4">
+      <div class="step-header">
+        <div class="step-badge" style="background:linear-gradient(135deg,#d97706,#b45309);">4</div>
+        <div class="step-header-text">
+          <h3>Entender o RAG <span class="step-tag" style="background:var(--amber-l);color:var(--amber);">🧠 Conceito</span></h3>
+          <p>Como a IA vai "ver" os seus dados — sem precisar ler o CSV inteiro</p>
+        </div>
+      </div>
+
+      <div class="section-overview amber">
+        <h4>🗺️ O que vamos fazer nesta etapa?</h4>
+        <p>Esta é a etapa mais conceitual do workshop e a mais importante para entender por que o chatbot funciona. Vamos compreender a estratégia que usamos para que a IA responda perguntas sobre dados reais sem precisar ler o arquivo completo a cada consulta.</p>
+        <p>A estratégia se chama <strong>RAG — Retrieval-Augmented Generation</strong>. Em vez de "ensinar" os dados à IA (o que seria caro e lento), nós <strong>mostramos</strong> um resumo relevante logo antes de cada pergunta. Pense como um estudante que leva fichas de resumo para uma prova: não memoriza o livro inteiro, apenas consulta as fichas certas para cada questão.</p>
+        <p>Também vamos comparar essa estratégia com a alternativa — o <strong>Fine-tuning</strong> — para entender quando cada uma faz sentido no contexto de dados de saúde pública.</p>
+        <div class="ov-goals">
+          <span class="ov-goal">🧠 Entender RAG</span>
+          <span class="ov-goal">⚖️ RAG vs Fine-tuning</span>
+          <span class="ov-goal">🗺️ Ver o fluxo completo</span>
+        </div>
+      </div>
+
+      <div class="explain amber">
+        <div class="icon">🤔</div>
+        <div class="explain-text">
+          <strong>O que é RAG? (em linguagem humana)</strong>
+          <p>Imagine que você vai fazer uma prova sobre o SUS e pode levar um caderno de resumos. RAG é exatamente isso: antes de responder cada pergunta, a IA consulta o "caderno de resumos" que preparamos com os dados do CNES. Sem o caderno, ela chutaria. Com ele, cita números reais.</p>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="flow-item"><div class="flow-icon" style="background:#dbeafe;">📊</div><div class="flow-label">Seus dados</div><div class="flow-sub">CSV CNES</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item"><div class="flow-icon" style="background:#dcfce7;">🧮</div><div class="flow-label">Agregações</div><div class="flow-sub">por UF, tipo, UTI...</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item"><div class="flow-icon" style="background:#fef3c7;">🔀</div><div class="flow-label">Roteador</div><div class="flow-sub">seleciona relevante</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item"><div class="flow-icon" style="background:#ede9fe;">🤖</div><div class="flow-label">LLM + contexto</div><div class="flow-sub">GPT-4o-mini</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item"><div class="flow-icon" style="background:#f0fdfa;">💬</div><div class="flow-label">Resposta</div><div class="flow-sub">com números reais</div></div>
+      </div>
+
+      <table class="compare-table">
+        <thead><tr><th>Critério</th><th>RAG (nossa abordagem)</th><th>Fine-tuning</th></tr></thead>
+        <tbody>
+          <tr><td>Atualiza com novo CSV</td><td><span class="badge-yes">✅ Instantâneo</span></td><td><span class="badge-no">❌ Retreina tudo</span></td></tr>
+          <tr><td>Custo inicial</td><td><span class="badge-yes">✅ Baixo</span></td><td><span class="badge-no">❌ Alto (GPU)</span></td></tr>
+          <tr><td>Cita as fontes</td><td><span class="badge-yes">✅ Transparente</span></td><td><span class="badge-no">❌ Opaco</span></td></tr>
+          <tr><td>Ideal para dados do SUS</td><td><span class="badge-yes">✅ Recomendado</span></td><td><span class="badge-mid">🟡 Casos específicos</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ── ETAPA 5 ──────────────────────────────────────────────────────── -->
+    <div class="step-section" id="step5">
+      <div class="step-header">
+        <div class="step-badge" style="background:linear-gradient(135deg,#dc2626,#b91c1c);">5</div>
+        <div class="step-header-text">
+          <h3>Conectar a IA (API Key) <span class="step-tag" style="background:var(--red-l);color:var(--red);">🔑 Autenticação</span></h3>
+          <p>Configurar o acesso ao GPT-4o-mini da OpenAI</p>
+        </div>
+      </div>
+
+      <div class="section-overview red">
+        <h4>🗺️ O que vamos fazer nesta etapa?</h4>
+        <p>Para que o chatbot funcione, ele precisa de um "cérebro" — um modelo de linguagem que entenda as perguntas em português e gere respostas coerentes. Vamos conectar ao <strong>GPT-4o-mini da OpenAI</strong>, que é rápido, econômico (custa aproximadamente US$ 0,001 por pergunta) e muito preciso para análise de dados.</p>
+        <p>A conexão se faz por meio de uma <strong>API Key</strong> — uma chave de acesso pessoal, parecida com uma senha. Ela diz à OpenAI que somos nós quem está fazendo as consultas e permite controlar o gasto. O código que usaremos oculta a chave enquanto você a digita para que não apareça visível na tela.</p>
+        <div class="ov-goals">
+          <span class="ov-goal">🔑 Obter API Key</span>
+          <span class="ov-goal">🔒 Entrada segura</span>
+          <span class="ov-goal">✅ Testar a conexão</span>
+        </div>
+      </div>
+
+      <div class="alert danger">
+        <div class="alert-icon">🔐</div>
+        <p><strong>Segurança:</strong> Sua API Key é como a senha do cartão de crédito. Nunca compartilhe em prints, vídeos ou notebooks públicos. O código usa <code>getpass</code> que esconde o que você digita.</p>
+      </div>
+
+      <div class="instructions">
+        <div class="instruction"><div class="inst-num" style="background:var(--red);">1</div><p>Acesse <code>platform.openai.com</code> → clique no seu perfil → <strong>API Keys</strong> → <strong>Create new secret key</strong></p></div>
+        <div class="instruction"><div class="inst-num" style="background:var(--red);">2</div><p>Copie a chave (começa com <code>sk-...</code>) — ela só aparece uma vez</p></div>
+        <div class="instruction"><div class="inst-num" style="background:var(--red);">3</div><p>Execute a célula abaixo — aparecerá um campo de texto. Cole a chave e pressione Enter</p></div>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 7 — Conectar à API OpenAI</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="kw">import</span> openai
+<span class="kw">from</span> getpass <span class="kw">import</span> getpass
+
+<span class="cm"># getpass esconde o que você digita (como campo de senha)</span>
+OPENAI_API_KEY <span class="op">=</span> <span class="fn">getpass</span>(<span class="st">'🔑 Cole sua OpenAI API Key: '</span>).<span class="fn">strip</span>()
+client_ai <span class="op">=</span> openai.<span class="fn">OpenAI</span>(api_key<span class="op">=</span>OPENAI_API_KEY)
+
+teste <span class="op">=</span> client_ai.chat.completions.<span class="fn">create</span>(
+    model<span class="op">=</span><span class="st">'gpt-4o-mini'</span>,
+    messages<span class="op">=</span>[{<span class="st">'role'</span>:<span class="st">'user'</span>, <span class="st">'content'</span>:<span class="st">'Responda apenas: CONECTADO'</span>}],
+    max_tokens<span class="op">=</span><span class="nu">10</span>
+)
+<span class="fn">print</span>(<span class="st">f"✅ API OpenAI: {teste.choices[0].message.content}"</span>)
+<span class="fn">print</span>(<span class="st">f"   Modelo: gpt-4o-mini | Custo: ~$0.001 por pergunta"</span>)</pre>
+      </div>
+
+      <div class="result-preview">
+        <div class="result-preview-header"><span>📟</span> Saída esperada</div>
+        <div class="result-row ok">✅ API OpenAI: CONECTADO</div>
+        <div class="result-row info">Modelo: gpt-4o-mini | Custo: ~$0.001 por pergunta</div>
+      </div>
+
+      <div class="alert warning">
+        <div class="alert-icon">⚠️</div>
+        <p><strong>Erro "AuthenticationError"?</strong> A chave foi digitada errada ou não tem crédito. Acesse <code>platform.openai.com/usage</code> para verificar o saldo.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ── ETAPA 6 ──────────────────────────────────────────────────────── -->
+    <div class="step-section" id="step6">
+      <div class="step-header">
+        <div class="step-badge" style="background:linear-gradient(135deg,#0f2942,#1a3d5c);">6</div>
+        <div class="step-header-text">
+          <h3>Motor do Chat <span class="step-tag" style="background:#f1f5f9;color:var(--slate);">⚙️ RAG na prática</span></h3>
+          <p>Construir as agregações, o roteador e a função de chat</p>
+        </div>
+      </div>
+
+      <div class="section-overview navy">
+        <h4>🗺️ O que vamos fazer nesta etapa?</h4>
+        <p>Aqui construímos o coração do chatbot: as três peças que trabalham juntas para que cada pergunta receba uma resposta precisa baseada nos dados reais.</p>
+        <p>A primeira peça são as <strong>agregações pré-calculadas</strong> — tabelas-resumo calculadas uma única vez: leitos por UF, por tipo, por UTI, por região e por especialidade. Essas tabelas são o "índice" do RAG, equivalente ao corpus em um sistema com embeddings. A segunda peça é o <strong>roteador de intenção</strong>, que lê cada pergunta e decide quais tabelas são relevantes para respondê-la — isso reduz o custo por pergunta e aumenta a precisão. A terceira peça é a <strong>função de chat</strong>, que une o contexto selecionado, o histórico da conversa e a pergunta atual, e chama a API da OpenAI para gerar a resposta.</p>
+        <div class="ov-goals">
+          <span class="ov-goal">🧮 Calcular 5 agregações</span>
+          <span class="ov-goal">🔀 Construir o roteador</span>
+          <span class="ov-goal">💬 Função de chat completa</span>
+          <span class="ov-goal">🧪 Testar com uma pergunta</span>
+        </div>
+      </div>
+
+      <div class="explain">
+        <div class="icon">🏗️</div>
+        <div class="explain-text">
+          <strong>O que estamos construindo aqui?</strong>
+          <p>São 3 peças que trabalham juntas: (1) as <strong>agregações</strong> são tabelas-resumo calculadas uma vez — o "índice" do RAG. (2) O <strong>roteador</strong> lê a pergunta e decide quais tabelas enviar à IA. (3) A <strong>função de chat</strong> junta tudo e chama a API.</p>
+        </div>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 8 — Calcular agregações (o "índice" do RAG)</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="fn">print</span>(<span class="st">'⚙️ Calculando agregações...'</span>)
+
+_uf <span class="op">=</span> df.<span class="fn">groupby</span>(<span class="st">'uf_sg'</span>).<span class="fn">agg</span>(exist<span class="op">=</span>(<span class="st">'qt_exist'</span>,<span class="st">'sum'</span>), sus<span class="op">=</span>(<span class="st">'qt_sus'</span>,<span class="st">'sum'</span>)).<span class="fn">sort_values</span>(<span class="st">'exist'</span>, ascending<span class="op">=</span><span class="nu">False</span>)
+_uf[<span class="st">'taxa_sus'</span>] <span class="op">=</span> (_uf[<span class="st">'sus'</span>] <span class="op">/</span> _uf[<span class="st">'exist'</span>] <span class="op">*</span> <span class="nu">100</span>).<span class="fn">round</span>(<span class="nu">1</span>)
+
+_tipo <span class="op">=</span> df.<span class="fn">groupby</span>(<span class="st">'DS_TP_LEITO'</span>).<span class="fn">agg</span>(exist<span class="op">=</span>(<span class="st">'qt_exist'</span>,<span class="st">'sum'</span>), sus<span class="op">=</span>(<span class="st">'qt_sus'</span>,<span class="st">'sum'</span>)).<span class="fn">sort_values</span>(<span class="st">'exist'</span>, ascending<span class="op">=</span><span class="nu">False</span>)
+_tipo[<span class="st">'taxa_sus'</span>] <span class="op">=</span> (_tipo[<span class="st">'sus'</span>] <span class="op">/</span> _tipo[<span class="st">'exist'</span>] <span class="op">*</span> <span class="nu">100</span>).<span class="fn">round</span>(<span class="nu">1</span>)
+
+_df_uti <span class="op">=</span> df[df[<span class="st">'DS_CO_LEITO'</span>].<span class="fn">str</span>.<span class="fn">contains</span>(<span class="st">'UTI'</span>, na<span class="op">=</span><span class="nu">False</span>)]
+_uti_tipo <span class="op">=</span> _df_uti.<span class="fn">groupby</span>(<span class="st">'DS_CO_LEITO'</span>).<span class="fn">agg</span>(exist<span class="op">=</span>(<span class="st">'qt_exist'</span>,<span class="st">'sum'</span>), sus<span class="op">=</span>(<span class="st">'qt_sus'</span>,<span class="st">'sum'</span>)).<span class="fn">sort_values</span>(<span class="st">'exist'</span>, ascending<span class="op">=</span><span class="nu">False</span>)
+_uti_tipo[<span class="st">'taxa_sus'</span>] <span class="op">=</span> (_uti_tipo[<span class="st">'sus'</span>] <span class="op">/</span> _uti_tipo[<span class="st">'exist'</span>] <span class="op">*</span> <span class="nu">100</span>).<span class="fn">round</span>(<span class="nu">1</span>)
+_uti_uf <span class="op">=</span> _df_uti.<span class="fn">groupby</span>(<span class="st">'uf_sg'</span>).<span class="fn">agg</span>(exist<span class="op">=</span>(<span class="st">'qt_exist'</span>,<span class="st">'sum'</span>), sus<span class="op">=</span>(<span class="st">'qt_sus'</span>,<span class="st">'sum'</span>)).<span class="fn">sort_values</span>(<span class="st">'exist'</span>, ascending<span class="op">=</span><span class="nu">False</span>)
+_uti_uf[<span class="st">'taxa_sus'</span>] <span class="op">=</span> (_uti_uf[<span class="st">'sus'</span>] <span class="op">/</span> _uti_uf[<span class="st">'exist'</span>] <span class="op">*</span> <span class="nu">100</span>).<span class="fn">round</span>(<span class="nu">1</span>)
+
+_reg <span class="op">=</span> df.<span class="fn">groupby</span>(<span class="st">'regiao'</span>).<span class="fn">agg</span>(exist<span class="op">=</span>(<span class="st">'qt_exist'</span>,<span class="st">'sum'</span>), sus<span class="op">=</span>(<span class="st">'qt_sus'</span>,<span class="st">'sum'</span>))
+_reg[<span class="st">'taxa_sus'</span>] <span class="op">=</span> (_reg[<span class="st">'sus'</span>] <span class="op">/</span> _reg[<span class="st">'exist'</span>] <span class="op">*</span> <span class="nu">100</span>).<span class="fn">round</span>(<span class="nu">1</span>)
+
+_esp <span class="op">=</span> df.<span class="fn">groupby</span>(<span class="st">'DS_CO_LEITO'</span>).<span class="fn">agg</span>(exist<span class="op">=</span>(<span class="st">'qt_exist'</span>,<span class="st">'sum'</span>), sus<span class="op">=</span>(<span class="st">'qt_sus'</span>,<span class="st">'sum'</span>)).<span class="fn">sort_values</span>(<span class="st">'exist'</span>, ascending<span class="op">=</span><span class="nu">False</span>).<span class="fn">head</span>(<span class="nu">50</span>)
+_esp[<span class="st">'taxa_sus'</span>] <span class="op">=</span> (_esp[<span class="st">'sus'</span>] <span class="op">/</span> _esp[<span class="st">'exist'</span>] <span class="op">*</span> <span class="nu">100</span>).<span class="fn">round</span>(<span class="nu">1</span>)
+
+_lt_e <span class="op">=</span> <span class="fn">int</span>(df[<span class="st">'qt_exist'</span>].<span class="fn">sum</span>()); _lt_s <span class="op">=</span> <span class="fn">int</span>(df[<span class="st">'qt_sus'</span>].<span class="fn">sum</span>())
+_lt_n <span class="op">=</span> _lt_e <span class="op">-</span> _lt_s
+_uti_e <span class="op">=</span> <span class="fn">int</span>(_df_uti[<span class="st">'qt_exist'</span>].<span class="fn">sum</span>()); _uti_s <span class="op">=</span> <span class="fn">int</span>(_df_uti[<span class="st">'qt_sus'</span>].<span class="fn">sum</span>())
+
+_RESUMO <span class="op">=</span> <span class="st">f"""DATASET: CNES Leitos Hospitalares Brasil, Junho 2025
+TOTAL: {len(df):,} registros | {_lt_e:,} leitos | {_lt_s:,} SUS ({_lt_s/_lt_e*100:.1f}%)
+UTI: {_uti_e:,} existentes | {_uti_s:,} SUS ({_uti_s/_uti_e*100:.1f}%)
+UFs: {df['uf_sg'].nunique()} | TIPOS: {df['DS_TP_LEITO'].nunique()} | ESPECIALIDADES: {df['DS_CO_LEITO'].nunique()}"""</span>
+
+<span class="fn">print</span>(<span class="st">f"✅ Agregações prontas! Tabelas: UF, tipo, UTI, região, especialidades"</span>)</pre>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 9 — Roteador + função de chat</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="cm"># Roteador: lê a pergunta → escolhe tabelas relevantes</span>
+<span class="kw">def</span> <span class="fn">_get_contexto</span>(pergunta: <span class="fn">str</span>) <span class="op">-></span> <span class="fn">str</span>:
+    p <span class="op">=</span> pergunta.<span class="fn">lower</span>()
+    blocos <span class="op">=</span> [_RESUMO, <span class="st">f"\nLEITOS POR TIPO:\n{_tipo.to_string()}"</span>]
+
+    kw_uf <span class="op">=</span> [<span class="st">'estado'</span>,<span class="st">'uf'</span>,<span class="st">'sp'</span>,<span class="st">'rj'</span>,<span class="st">'mg'</span>,<span class="st">'rs'</span>,<span class="st">'ba'</span>,<span class="st">'df'</span>,
+             <span class="st">'maior'</span>,<span class="st">'menor'</span>,<span class="st">'top'</span>,<span class="st">'ranking'</span>,<span class="st">'compare'</span>,<span class="st">'comparar'</span>]
+    <span class="kw">if</span> <span class="fn">any</span>(x <span class="kw">in</span> p <span class="kw">for</span> x <span class="kw">in</span> kw_uf):
+        blocos.<span class="fn">append</span>(<span class="st">f"\nLEITOS POR UF:\n{_uf.to_string()}"</span>)
+    <span class="kw">if</span> <span class="fn">any</span>(x <span class="kw">in</span> p <span class="kw">for</span> x <span class="kw">in</span> [<span class="st">'uti'</span>,<span class="st">'intensiv'</span>,<span class="st">'crítico'</span>,<span class="st">'complementar'</span>]):
+        blocos.<span class="fn">append</span>(<span class="st">f"\nUTI POR TIPO:\n{_uti_tipo.to_string()}"</span>)
+        blocos.<span class="fn">append</span>(<span class="st">f"\nUTI POR UF:\n{_uti_uf.to_string()}"</span>)
+    <span class="kw">if</span> <span class="fn">any</span>(x <span class="kw">in</span> p <span class="kw">for</span> x <span class="kw">in</span> [<span class="st">'regiao'</span>,<span class="st">'região'</span>,<span class="st">'norte'</span>,<span class="st">'nordeste'</span>,<span class="st">'sudeste'</span>,<span class="st">'sul'</span>,<span class="st">'centro'</span>]):
+        blocos.<span class="fn">append</span>(<span class="st">f"\nLEITOS POR REGIÃO:\n{_reg.to_string()}"</span>)
+    <span class="kw">if</span> <span class="fn">any</span>(x <span class="kw">in</span> p <span class="kw">for</span> x <span class="kw">in</span> [<span class="st">'especialidade'</span>,<span class="st">'obstet'</span>,<span class="st">'pediatr'</span>,<span class="st">'cirurg'</span>,<span class="st">'psiqui'</span>,<span class="st">'oncol'</span>]):
+        blocos.<span class="fn">append</span>(<span class="st">f"\nTOP 50 ESPECIALIDADES:\n{_esp.to_string()}"</span>)
+    <span class="kw">if</span> <span class="fn">len</span>(blocos) <span class="op">==</span> <span class="nu">2</span>:
+        blocos.<span class="fn">append</span>(<span class="st">f"\nLEITOS POR UF:\n{_uf.to_string()}"</span>)
+        blocos.<span class="fn">append</span>(<span class="st">f"\nLEITOS POR REGIÃO:\n{_reg.to_string()}"</span>)
+    <span class="kw">return</span> <span class="st">"\n"</span>.<span class="fn">join</span>(blocos)
+
+_SYSTEM <span class="op">=</span> <span class="st">"""Você é especialista em saúde pública brasileira e no CNES.
+REGRAS:
+1. Responda APENAS com base nos dados fornecidos
+2. Cite números exatos — nunca estime sem avisar
+3. Responda em português, de forma direta
+4. Responda a pergunta primeiro, explique depois"""</span>
+
+<span class="kw">def</span> <span class="fn">chat_leitos</span>(pergunta: <span class="fn">str</span>, historico: <span class="fn">list</span> <span class="op">=</span> []) <span class="op">-></span> <span class="fn">str</span>:
+    contexto <span class="op">=</span> <span class="fn">_get_contexto</span>(pergunta)
+    msgs <span class="op">=</span> [{<span class="st">'role'</span>:<span class="st">'system'</span>, <span class="st">'content'</span>:_SYSTEM}]
+    <span class="kw">for</span> p_ant, r_ant <span class="kw">in</span> historico[<span class="op">-</span><span class="nu">3</span>:]:
+        msgs.<span class="fn">append</span>({<span class="st">'role'</span>:<span class="st">'user'</span>,      <span class="st">'content'</span>:p_ant})
+        msgs.<span class="fn">append</span>({<span class="st">'role'</span>:<span class="st">'assistant'</span>, <span class="st">'content'</span>:r_ant})
+    msgs.<span class="fn">append</span>({<span class="st">'role'</span>:<span class="st">'user'</span>, <span class="st">'content'</span>: <span class="st">f"DADOS CNES:\n{contexto}\n\nPERGUNTA: {pergunta}"</span>})
+    resp <span class="op">=</span> client_ai.chat.completions.<span class="fn">create</span>(
+        model<span class="op">=</span><span class="st">'gpt-4o-mini'</span>, messages<span class="op">=</span>msgs, temperature<span class="op">=</span><span class="nu">0.1</span>, max_tokens<span class="op">=</span><span class="nu">700</span>
+    )
+    <span class="kw">return</span> resp.choices[<span class="nu">0</span>].message.content
+
+<span class="cm"># Teste rápido</span>
+<span class="fn">print</span>(<span class="fn">chat_leitos</span>(<span class="st">"Qual o total de leitos UTI SUS no Brasil?"</span>))</pre>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ── ETAPA 7 ──────────────────────────────────────────────────────── -->
+    <div class="step-section" id="step7">
+      <div class="step-header">
+        <div class="step-badge" style="background:linear-gradient(135deg,#16a34a,#15803d);">7</div>
+        <div class="step-header-text">
+          <h3>Interface Visual (Gradio) <span class="step-tag" style="background:var(--green-l);color:var(--green);">💬 Produto Final</span></h3>
+          <p>Transformar o motor de chat numa interface navegável</p>
+        </div>
+      </div>
+
+      <div class="section-overview green">
+        <h4>🗺️ O que vamos fazer nesta etapa?</h4>
+        <p>Até agora o chatbot existe apenas como uma função Python — funciona, mas só é acessível para quem sabe escrever código. Nesta etapa vamos envolver essa função numa <strong>interface visual interativa</strong> usando o Gradio, para que qualquer pessoa possa usá-la com um simples navegador.</p>
+        <p>A interface terá um campo de texto para digitar perguntas, um histórico de conversa, botões com <strong>perguntas rápidas pré-definidas</strong> e um botão para limpar a conversa. Tudo isso com menos de 50 linhas de código adicionais, sem precisar de conhecimentos de HTML ou JavaScript.</p>
+        <p><strong>Importante:</strong> esta célula deve ser executada sempre <em>depois</em> das células 7, 8 e 9. Se reiniciar o ambiente do Colab, execute todas as células anteriores primeiro.</p>
+        <div class="ov-goals">
+          <span class="ov-goal">🖥️ Interface com Gradio</span>
+          <span class="ov-goal">🔘 Perguntas rápidas</span>
+          <span class="ov-goal">💬 Histórico de conversa</span>
+          <span class="ov-goal">🌐 URL pública (opcional)</span>
+        </div>
+      </div>
+
+      <div class="alert warning">
+        <div class="alert-icon">⚠️</div>
+        <p><strong>Regra de ouro:</strong> Esta célula precisa ser executada DEPOIS das células 7, 8 e 9. Se reiniciou o Colab, re-execute todas as células anteriores primeiro. Caso contrário, verá o erro <code>name 'chat_leitos' is not defined</code>.</p>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 10 — Interface Gradio (célula completa e autônoma)</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="kw">import</span> gradio <span class="kw">as</span> gr
+
+hist_gradio <span class="op">=</span> []
+
+<span class="kw">def</span> <span class="fn">chat_gradio</span>(pergunta: <span class="fn">str</span>, historico_visual: <span class="fn">list</span>):
+    <span class="kw">if not</span> pergunta.<span class="fn">strip</span>():
+        <span class="kw">return</span> historico_visual, <span class="st">''</span>
+    <span class="kw">try</span>:
+        resposta <span class="op">=</span> <span class="fn">chat_leitos</span>(pergunta, hist_gradio)
+        hist_gradio.<span class="fn">append</span>((pergunta, resposta))
+    <span class="kw">except</span> <span class="fn">Exception</span> <span class="kw">as</span> e:
+        resposta <span class="op">=</span> <span class="st">f'❌ Erro: {str(e)[:300]}'</span>
+    <span class="kw">return</span> historico_visual <span class="op">+</span> [(pergunta, resposta)], <span class="st">''</span>
+
+<span class="kw">def</span> <span class="fn">limpar_chat</span>():
+    <span class="kw">global</span> hist_gradio
+    hist_gradio <span class="op">=</span> []
+    <span class="kw">return</span> [], <span class="st">''</span>
+
+<span class="kw">def</span> <span class="fn">btn_pergunta</span>(texto):
+    <span class="kw">return lambda</span> h: <span class="fn">chat_gradio</span>(texto, h)
+
+<span class="kw">with</span> gr.<span class="fn">Blocks</span>(title<span class="op">=</span><span class="st">'Chat Leitos SUS'</span>, theme<span class="op">=</span>gr.themes.<span class="fn">Soft</span>()) <span class="kw">as</span> demo:
+
+    gr.<span class="fn">HTML</span>(<span class="st">"""
+    &lt;div style='text-align:center;padding:20px;
+                background:linear-gradient(135deg,#0f2942,#27ae60);
+                border-radius:12px;margin-bottom:16px'&gt;
+        &lt;h2 style='color:white;margin:0'&gt;🏥 Assistente de Leitos Hospitalares&lt;/h2&gt;
+        &lt;p style='color:#d5f5e3;margin:6px 0 0'&gt;CNES Jun/2025 · GPT-4o-mini · IDASH 2026&lt;/p&gt;
+    &lt;/div&gt;"""</span>)
+
+    chatbot <span class="op">=</span> gr.<span class="fn">Chatbot</span>(height<span class="op">=</span><span class="nu">400</span>, show_label<span class="op">=</span><span class="nu">False</span>, bubble_full_width<span class="op">=</span><span class="nu">False</span>)
+
+    <span class="kw">with</span> gr.<span class="fn">Row</span>():
+        txt <span class="op">=</span> gr.<span class="fn">Textbox</span>(placeholder<span class="op">=</span><span class="st">'Pergunte sobre leitos hospitalares...'</span>,
+                        show_label<span class="op">=</span><span class="nu">False</span>, scale<span class="op">=</span><span class="nu">5</span>, container<span class="op">=</span><span class="nu">False</span>)
+        btn_enviar <span class="op">=</span> gr.<span class="fn">Button</span>(<span class="st">'Enviar'</span>, variant<span class="op">=</span><span class="st">'primary'</span>, scale<span class="op">=</span><span class="nu">1</span>)
+
+    btn_limpar <span class="op">=</span> gr.<span class="fn">Button</span>(<span class="st">'🗑️ Limpar conversa'</span>, size<span class="op">=</span><span class="st">'sm'</span>)
+    gr.<span class="fn">Markdown</span>(<span class="st">'**💡 Perguntas rápidas:**'</span>)
+
+    <span class="kw">with</span> gr.<span class="fn">Row</span>():
+        b1 <span class="op">=</span> gr.<span class="fn">Button</span>(<span class="st">'🏥 UTI total no Brasil'</span>,  size<span class="op">=</span><span class="st">'sm'</span>)
+        b2 <span class="op">=</span> gr.<span class="fn">Button</span>(<span class="st">'🏆 Top 5 estados SUS'</span>,   size<span class="op">=</span><span class="st">'sm'</span>)
+        b3 <span class="op">=</span> gr.<span class="fn">Button</span>(<span class="st">'👶 Leitos obstétricos'</span>,  size<span class="op">=</span><span class="st">'sm'</span>)
+    <span class="kw">with</span> gr.<span class="fn">Row</span>():
+        b4 <span class="op">=</span> gr.<span class="fn">Button</span>(<span class="st">'🌿 Região Norte'</span>,        size<span class="op">=</span><span class="st">'sm'</span>)
+        b5 <span class="op">=</span> gr.<span class="fn">Button</span>(<span class="st">'🔬 Tipos de UTI'</span>,        size<span class="op">=</span><span class="st">'sm'</span>)
+        b6 <span class="op">=</span> gr.<span class="fn">Button</span>(<span class="st">'📋 Resumo executivo'</span>,   size<span class="op">=</span><span class="st">'sm'</span>)
+
+    btn_enviar.<span class="fn">click</span>(chat_gradio, [txt, chatbot], [chatbot, txt])
+    txt.<span class="fn">submit</span>(chat_gradio,        [txt, chatbot], [chatbot, txt])
+    btn_limpar.<span class="fn">click</span>(limpar_chat,  [], [chatbot, txt])
+
+    b1.<span class="fn">click</span>(<span class="fn">btn_pergunta</span>(<span class="st">'Quantos leitos UTI existem no Brasil? Quantos são SUS?'</span>),               [chatbot], [chatbot, txt])
+    b2.<span class="fn">click</span>(<span class="fn">btn_pergunta</span>(<span class="st">'Quais os 5 estados com maior % de leitos SUS? E os 5 menores?'</span>),         [chatbot], [chatbot, txt])
+    b3.<span class="fn">click</span>(<span class="fn">btn_pergunta</span>(<span class="st">'Compare leitos obstétricos entre SP, MG, RJ e BA.'</span>),                     [chatbot], [chatbot, txt])
+    b4.<span class="fn">click</span>(<span class="fn">btn_pergunta</span>(<span class="st">'Qual a situação dos leitos na região Norte? Compare com o Sudeste.'</span>),     [chatbot], [chatbot, txt])
+    b5.<span class="fn">click</span>(<span class="fn">btn_pergunta</span>(<span class="st">'Quais os tipos de UTI existentes e quantos leitos tem cada um?'</span>),         [chatbot], [chatbot, txt])
+    b6.<span class="fn">click</span>(<span class="fn">btn_pergunta</span>(<span class="st">'Resumo executivo dos leitos hospitalares no Brasil com desigualdades.'</span>),   [chatbot], [chatbot, txt])
+
+demo.<span class="fn">launch</span>(share<span class="op">=</span><span class="nu">False</span>, debug<span class="op">=</span><span class="nu">False</span>, quiet<span class="op">=</span><span class="nu">True</span>)
+<span class="fn">print</span>(<span class="st">'✅ Chat rodando! Acesse o link acima.'</span>)</pre>
+      </div>
+
+      <div class="result-preview">
+        <div class="result-preview-header"><span>📟</span> O que acontece ao executar</div>
+        <div class="result-row info">Running on local URL: http://127.0.0.1:7860</div>
+        <div class="result-row ok">✅ Chat rodando! Acesse o link acima.</div>
+        <div class="result-row warn">⚡ Uma interface de chat abre diretamente no Colab</div>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>A interface do chat abriu corretamente</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Os botões de perguntas rápidas funcionam</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>A IA respondeu com números reais do CNES</span></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ── ETAPA 8 ──────────────────────────────────────────────────────── -->
+    <div class="step-section" id="step8">
+      <div class="step-header">
+        <div class="step-badge" style="background:linear-gradient(135deg,#d97706,#92400e);">8</div>
+        <div class="step-header-text">
+          <h3>Exportar para NotebookLM <span class="step-tag" style="background:var(--amber-l);color:var(--amber);">📤 Compartilhar</span></h3>
+          <p>Gerar um arquivo que qualquer pessoa pode usar no NotebookLM — sem código</p>
+        </div>
+      </div>
+
+      <div class="section-overview amber">
+        <h4>🗺️ O que vamos fazer nesta etapa?</h4>
+        <p>O chatbot que construímos requer Python, Colab e uma API Key para funcionar. Mas muitas pessoas que precisam consultar esses dados — gestores, coordenadores, tomadores de decisão — não têm acesso a nenhuma dessas ferramentas.</p>
+        <p>Nesta etapa vamos exportar toda a análise como um arquivo de texto estruturado (<code>.txt</code>) que pode ser carregado no <strong>NotebookLM do Google</strong>. O NotebookLM é uma IA treinada sobre os documentos que você fornece, e permite fazer perguntas em linguagem natural sobre esses dados — de forma completamente gratuita, sem código e de qualquer navegador.</p>
+        <p>A diferença-chave: nosso chatbot trabalha com dados ao vivo e se atualiza instantaneamente com um novo CSV. O NotebookLM trabalha com o texto exportado, que é uma foto do momento. Ambos têm valor dependendo do contexto de uso.</p>
+        <div class="ov-goals">
+          <span class="ov-goal">📝 Gerar resumo estruturado</span>
+          <span class="ov-goal">💾 Exportar como .txt</span>
+          <span class="ov-goal">📚 Carregar no NotebookLM</span>
+        </div>
+      </div>
+
+      <div class="explain amber">
+        <div class="icon">📚</div>
+        <div class="explain-text">
+          <strong>Para que serve o NotebookLM?</strong>
+          <p>Gestores e equipes que não usam Python podem fazer perguntas sobre os dados carregando o arquivo .txt no NotebookLM. É como criar uma versão do chatbot que funciona sem API Key, acessível para qualquer pessoa com conta Google.</p>
+        </div>
+      </div>
+
+      <div class="code-block-wrapper">
+        <div class="code-header">
+          <div class="code-header-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-label">CÉLULA 11 — Exportar análise para NotebookLM</span></div>
+          <button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar</button>
+        </div>
+        <pre class="code-body"><span class="kw">from</span> google.colab <span class="kw">import</span> files
+
+linhas <span class="op">=</span> [
+    <span class="st">'# ANÁLISE CNES — Leitos Hospitalares Brasil'</span>,
+    <span class="st">'## Competência: Junho 2025 | Fonte: DATASUS/CNES | IDASH 2026'</span>,
+    <span class="st">''</span>,
+    <span class="st">'## 1. RESUMO GERAL'</span>,
+    <span class="st">f'- Registros: {len(df):,}'</span>,
+    <span class="st">f'- Leitos existentes: {_lt_e:,}'</span>,
+    <span class="st">f'- Leitos SUS: {_lt_s:,} ({_lt_s/_lt_e*100:.1f}%)'</span>,
+    <span class="st">f'- Leitos não-SUS: {_lt_n:,}'</span>,
+    <span class="st">f'- UTI existentes: {_uti_e:,}'</span>,
+    <span class="st">f'- UTI SUS: {_uti_s:,} ({_uti_s/_uti_e*100:.1f}%)'</span>,
+    <span class="st">''</span>,
+    <span class="st">'## 2. LEITOS POR TIPO'</span>,
+]
+<span class="kw">for</span> idx, row <span class="kw">in</span> _tipo.<span class="fn">iterrows</span>():
+    linhas.<span class="fn">append</span>(<span class="st">f'- {idx}: {int(row["exist"]):,} leitos ({row["taxa_sus"]}% SUS)'</span>)
+
+linhas <span class="op">+=</span> [<span class="st">''</span>, <span class="st">'## 3. LEITOS POR UF'</span>]
+<span class="kw">for</span> uf, row <span class="kw">in</span> _uf.<span class="fn">iterrows</span>():
+    linhas.<span class="fn">append</span>(<span class="st">f'- {uf}: {int(row["exist"]):,} leitos ({row["taxa_sus"]}% SUS)'</span>)
+
+linhas <span class="op">+=</span> [<span class="st">''</span>, <span class="st">'## 4. LEITOS POR REGIÃO'</span>]
+<span class="kw">for</span> reg, row <span class="kw">in</span> _reg.<span class="fn">iterrows</span>():
+    linhas.<span class="fn">append</span>(<span class="st">f'- {reg}: {int(row["exist"]):,} leitos ({row["taxa_sus"]}% SUS)'</span>)
+
+linhas <span class="op">+=</span> [<span class="st">''</span>, <span class="st">'## 5. PRINCIPAIS ACHADOS'</span>,
+    <span class="st">f'- {_lt_e:,} leitos no Brasil — {_lt_s/_lt_e*100:.1f}% SUS'</span>,
+    <span class="st">'- Tipo CLÍNICO é o maior; COMPLEMENTAR inclui todas as UTIs'</span>,
+    <span class="st">'- Sudeste concentra maior volume absoluto de leitos'</span>,
+    <span class="st">'- Norte/Nordeste têm maior % de leitos SUS'</span>,
+    <span class="st">'- DF tem menor taxa SUS; AC e RR as maiores'</span>,
+]
+
+texto <span class="op">=</span> <span class="st">'\n'</span>.<span class="fn">join</span>(linhas)
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">'cnes_leitos_notebooklm.txt'</span>, <span class="st">'w'</span>, encoding<span class="op">=</span><span class="st">'utf-8'</span>) <span class="kw">as</span> f:
+    f.<span class="fn">write</span>(texto)
+
+<span class="fn">print</span>(<span class="st">f'✅ Arquivo gerado: cnes_leitos_notebooklm.txt ({len(texto):,} chars)'</span>)
+<span class="fn">print</span>()
+<span class="fn">print</span>(<span class="st">'📌 Como usar:'</span>)
+<span class="fn">print</span>(<span class="st">'   1. Acesse notebooklm.google.com'</span>)
+<span class="fn">print</span>(<span class="st">'   2. Crie um novo notebook'</span>)
+<span class="fn">print</span>(<span class="st">'   3. Add source → Upload → cnes_leitos_notebooklm.txt'</span>)
+<span class="fn">print</span>(<span class="st">'   4. Faça perguntas em português!'</span>)
+
+files.<span class="fn">download</span>(<span class="st">'cnes_leitos_notebooklm.txt'</span>)</pre>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Arquivo .txt foi gerado e baixado</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Carregado no NotebookLM com sucesso</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Consegui fazer uma pergunta no NotebookLM</span></div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🎉</div>
+        <div>
+          <div class="tip-title">Parabéns — você construiu um chatbot sobre dados do SUS!</div>
+          <div class="tip-text">Em ~90 minutos você foi de um CSV bruto do DATASUS até uma interface de chat com IA que qualquer pessoa pode usar. O próximo passo é trocar o CSV por outro dataset e adaptar os blocos com a IA como co-piloto.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="footer">
+    <span>IDASH 2026 · Como Conversar com os Seus Dados · CNES Leitos Jun/2025</span>
+    <span>GPT-4o-mini · RAG · Gradio · NotebookLM</span>
+  </div>
+</div><!-- /main -->
+
+<script>
+function copyCode(btn) {
+  const pre = btn.closest('.code-block-wrapper').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copiado!`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copiar`;
+    }, 2000);
+  });
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.check-box').textContent = el.classList.contains('checked') ? '✓' : '';
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.check-item').length;
+  const done  = document.querySelectorAll('.check-item.checked').length;
+  const bar   = document.getElementById('progressBar');
+  const txt   = document.getElementById('progressText');
+  if (bar) bar.style.width = (total > 0 ? done/total*100 : 0) + '%';
+  if (txt) txt.textContent = `${done} / ${total} itens`;
+}
+
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+const sections = document.querySelectorAll('.step-section');
+const navLinks  = document.querySelectorAll('.nav-item');
+const observer  = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
